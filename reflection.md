@@ -1,0 +1,5 @@
+I faced difficulties when getting the order lookup leveraging the Gateway. The target kept resulting "FAILED" and the reason was "response is missing" for each of my three GET routes. This took me a while to understand and realize that the Gateway builds its tool list from the API's OpenAPI export. An updated strands-agents-tools release also removed the browser module so I pinned it below 0.9
+
+The loyalty discount tool captured most of the time. The rules are unique - redemption's limit is half the order and points redeem specifically within groups of 500. Whilst fixing, I wrote the rules as in Python and ran it in the AgentCore Code Interpreter. For a Gold member with 4,250 points and a $150 order it returned 4,000 points redeemed, an $11.00 tier discount, a $99.00 total and 349 points remaining.
+
+For production-grade deployment, I would enhance the security. I would switch to OAuth or IAM-signed requests, check that an order belongs to the customer asking, and turn on tracing for the Gateway and Memory rather than using the NONE authorizer thereby preventing the starter code from connecting without signing requests.
