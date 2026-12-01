@@ -17,8 +17,8 @@ agents:
       region: us-west-2
       ecr_repository: null
       ecr_auto_create: false
-      s3_path: null
-      s3_auto_create: true
+      s3_path: s3://bedrock-agentcore-codebuild-sources-063725652053-us-west-2
+      s3_auto_create: false
       network_configuration:
         network_mode: PUBLIC
         network_mode_config: null
@@ -30,8 +30,8 @@ agents:
         idle_runtime_session_timeout: null
         max_lifetime: null
     bedrock_agentcore:
-      agent_id: null
-      agent_arn: null
+      agent_id: my_function_name-xl5phn4IuU
+      agent_arn: arn:aws:bedrock-agentcore:us-west-2:063725652053:runtime/my_function_name-xl5phn4IuU
       agent_session_id: null
     codebuild:
       project_name: null
